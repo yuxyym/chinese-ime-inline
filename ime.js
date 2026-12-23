@@ -1,3 +1,10 @@
+/*
+ * Inline Chinese IME
+ * Copyright (c) 2012 Herman Schaaf
+ * Modifications copyright (c) 2026 yuxyym
+ * SPDX-License-Identifier: LGPL-3.0-only
+ */
+
 (function () {
     var PAGE = 5, cache = {}; // cache is shared by all instances
     var URL = 'https://inputtools.google.com/request?ie=utf-8&oe=utf-8&app=demopage';
