@@ -1,38 +1,54 @@
-Chinese Input Method Editor (IME)
-===========
+# Chinese Input Method Editor (IME) Inline
 
-A JavaScript jQuery plugin for building Chinese keyboard input capabilities natively into a website.
+This is a JavaScript library for building Chinese keyboard input capabilities to textareas and text inputs.
 
-Introduction
------------
+It is a modern fork of [Herman Schaaf's Chinese IME](https://github.com/hermanschaaf/chinese-ime). It differs in that:
 
-This Chinese IME is a JavaScript jQuery plugin that allows you to easily build the ability to type in Chinese characters into your website. The target users here are probably not native Chinese speakers who are very familiar with Chinese input methods, but rather those learning Chinese as a second language. Someone new to the language might not yet have installed an IME onto their OS, or might not yet know how to use it. If that sounds like your main audience, this is for you. This plugin is easy and intuitive to use for beginners and experts alike, and doesn't interfere with built-in OS input methods.
+- It replaces jQuery with plain JavaScript
+- Shows pinyin inline in the field
+- Fetches traditional characters directly rather than converting them locally (check the original repo to see how it was done before)
 
-Features
------------
+## Usage
 
- - Written in JavaScript as a jQuery plugin
- - Can be added to any `textarea` or `input`
- - Supports both simplified and traditional input methods
- - Smaller than 20kB, super fast
- - Completely stylable through CSS
- - Designed to be as unobtrusive as possible
- - Doesn't interfere with OS-builtin input methods
- - A range of different settings that can be passed as parameters
- - Licensed under the Lesser General Public Licence (LGPL), which means you can use it in any sort of project, commercial or otherwise, redistribute it and change it any way you want, as long as you retain the original copyright notice and keep that part of the code under the same LGPL license (so you can link to it from a commercial closed-source project, no problem)
- - Backend suggestions can be powered either by Google Translate or your own custom service, it's up to you. Google doesn't have an official API for this, so at least attribution would be advised if you go that route. However, I am not a lawyer. If you want to be 100% safe, write your own backend or hound me until I do.
- - Caches answers from the backend, increasing efficiency and reducing calls.
+### Setup
 
-Demo
------------
+```html
+<!-- fetch the styles for the ime ~ replace with your own if you want -->
+<link rel="stylesheet" href="/path/to/ime.css">
 
-There is also a demo included in this package in the `demo` folder.
+<!-- make a textarea -->
+<textarea class="chinese"></textarea>
 
-Tested in
------------
+<!-- fetch the ime script -->
+<script src="/path/to/ime.js"></script>
 
-I've so far tested this in Chrome (Chromium v.18) and Firefox 13+, where all works as expected. I don't really have a test suite available right now, so if anyone could contribute further test results, that would be great!
+<!-- setup the textarea -->
+<script>chineseInput('textarea.chinese');</script>
+```
 
-Authors
------------
- - Herman Schaaf (herman [ at ] ironzebra [ 。] com)
+### Options
+
+```js
+chineseInput('textarea.chinese', {
+  active: true,           // start with phonetic typing on
+  allowHide: true,        // show the on/off checkbox
+  input: {
+    initial: 'simplified', // or 'traditional'
+    allowChange: true      // show the traditional checkbox
+  }
+});
+```
+
+## How it works
+
+It sends the pinyin that is typed to `https://inputtools.google.com/request?ie=utf-8&oe=utf-8&app=demopage`. Replies are cached until the page is reloaded, which increases efficiency and reduces calls (like the original!).
+
+Chinese IME Inline requires an internet connection.
+
+## License
+
+This project is licensed under the GNU Lesser General Public License v3.0 (LGPL-3.0).
+
+You are free to use, modify, and distribute this software in accordance with its licence terms.
+
+See [LICENSE](./LICENSE) for the full licence text.
