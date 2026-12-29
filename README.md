@@ -7,6 +7,7 @@ It is a modern fork of [Herman Schaaf's Chinese IME](https://github.com/hermansc
 - It replaces jQuery with plain JavaScript
 - Shows pinyin inline in the field
 - Fetches traditional characters directly rather than converting them locally (check the original repo to see how it was done before)
+- Adds Cantonese input via jyutping
 
 ## Usage
 
@@ -16,7 +17,7 @@ It is a modern fork of [Herman Schaaf's Chinese IME](https://github.com/hermansc
 <!-- fetch the styles for the ime ~ replace with your own if you want -->
 <link rel="stylesheet" href="/path/to/ime.css">
 
-<!-- make a textarea -->
+<!-- make a textarea WITH the class "chinese" -->
 <textarea class="chinese"></textarea>
 
 <!-- fetch the ime script -->
@@ -33,7 +34,7 @@ chineseInput('textarea.chinese', {
   active: true,           // start with phonetic typing on
   allowHide: true,        // show the on/off checkbox
   input: {
-    initial: 'simplified', // or 'traditional'
+    initial: 'simplified', // or 'traditional' or 'cantonese'
     allowChange: true      // show the traditional checkbox
   }
 });

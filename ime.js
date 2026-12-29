@@ -8,7 +8,7 @@
 (function () {
     var PAGE = 5, cache = {}; // cache is shared by all instances
     var URL = 'https://inputtools.google.com/request?ie=utf-8&oe=utf-8&app=demopage';
-    var ITC = {simplified: 'zh-t-i0-pinyin', traditional: 'zh-hant-t-i0-pinyin'};
+    var ITC = {simplified: 'zh-t-i0-pinyin', traditional: 'zh-hant-t-i0-pinyin', cantonese: 'yue-hant-t-i0-und'};
     var PUNCT = {',': '\uFF0C', '.': '\u3002', '?': '\uFF1F', '!': '\uFF01', ':': '\uFF1A', ';': '\uFF1B'};
     var COPY = ['fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'letterSpacing', 'lineHeight',
         'textTransform', 'textIndent', 'textAlign', 'wordSpacing', 'tabSize',
@@ -38,6 +38,7 @@
     function IME(el, options) {
         var active = options.active !== false;
         var traditional = !!options.input && options.input.initial === 'traditional';
+        var cantonese = !!options.input && options.input.initial === 'cantonese';
         var buf = '', start = 0, page = 0, current = 0;
         var waiting = false, queue = [];
         var box = make('div', 'cime-box', document.body), list = make('ol', '', box);
@@ -45,7 +46,7 @@
         var mirror = make('div', 'cime-mirror', document.body);
         box.hidden = true;
 
-        function itc() { return traditional ? ITC.traditional : ITC.simplified; }
+        function itc() { return cantonese ? ITC.cantonese : traditional ? ITC.traditional : ITC.simplified; }
         function lookup(text) { return cache[itc() + '|' + text]; }
 
         /* ---------- text editing ---------- */
@@ -248,7 +249,7 @@
             label.appendChild(document.createTextNode(' ' + text));
         }
         if (options.allowHide !== false) checkbox('IME Active', active, function (v) { active = v; });
-        if (!options.input || options.input.allowChange !== false) checkbox('Traditional Characters', traditional, function (v) { traditional = v; });
+        if (!cantonese && (!options.input || options.input.allowChange !== false)) checkbox('Traditional Characters', traditional, function (v) { traditional = v; });
 
         el.setAttribute('autocomplete', 'off');
         el.setAttribute('autocapitalize', 'off');
